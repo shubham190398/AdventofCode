@@ -16,5 +16,9 @@ top3_numbers = sorted(range(len(hash_table)), key=lambda i: hash_table[i], rever
 print(top3_numbers,"\n", [hash_table[i] for i in top3_numbers])
 print(top3_numbers[0] * top3_numbers[1] * top3_numbers[2])
 
+bottom3_numbers = sorted(range(len(hash_table)), key=lambda i: hash_table[i] if hash_table[i] != 0 else 10000000, reverse=False)[:3]
+print(bottom3_numbers,"\n", [hash_table[i] for i in bottom3_numbers])
+print(bottom3_numbers[0] * bottom3_numbers[1] * bottom3_numbers[2])
+
 end = time.perf_counter()
 print(f"Time: {(end-start)*1000:.3f}ms")
