@@ -1,3 +1,6 @@
+import time
+
+start = time.perf_counter()
 with open("input_puzzle2.txt") as f:
     robot_program = f.read()
 
@@ -16,3 +19,4 @@ for c in robot_program:
         current_position = final_position
 
 print(f"Distance travelled: {distance_travelled}")
+print(f"Time taken: {(time.perf_counter() - start)*1000:.3f}")
