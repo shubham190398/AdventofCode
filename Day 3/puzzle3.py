@@ -19,3 +19,4 @@ for i in range(height):
                     num_squares += 1
 
 print(num_squares)
+print(f"Time taken: {(time.perf_counter() - start) * 1000.:3f}ms")
