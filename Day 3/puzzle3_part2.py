@@ -21,4 +21,4 @@ for i in range(height):
 
 
 print(num_squares)
-print(f"Time taken: {(time.perf_counter() - start) * 1000.:3f}ms")
+print(f"Time taken: {(time.perf_counter() - start) * 1000:.3f}ms")
