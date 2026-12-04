@@ -25,6 +25,27 @@ for barcode in barcodes:
             number_of_instructions += i
             break
 
+giant_barcode = "".join(barcodes)
+number_of_instructions_oneline = 0
+
+for i in range(1, len(giant_barcode)+1):
+    correct_group = True
+
+    for j in range(i):
+        known_colors = set()
+
+        for k in range(j, len(giant_barcode), i):
+            if giant_barcode[k] != '?':
+                known_colors.add(giant_barcode[k])
+
+        if len(known_colors) > 1:
+            correct_group = False
+            break
+
+    if correct_group:
+        number_of_instructions_oneline += i
+        break
 
 print(number_of_instructions)
+print(number_of_instructions_oneline)
 print(f"Time taken: {(time.perf_counter() - start) * 1000:.3f}ms")
