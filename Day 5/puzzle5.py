@@ -1,7 +1,7 @@
 import re
 
 def append(current_num: int, input_num: str) -> int:
-    return int(str(current_num) + input_num) if current_num else int(current_num)
+    return int(str(current_num) + input_num) if current_num else int(input_num)
 
 def multiply(current_num: int, input_num: int) -> int:
     return current_num * input_num
@@ -26,7 +26,7 @@ def press(current_num: int, button: str):
         return backspace(current_num)
     elif '->' in button:
         old, new = button.split('->')
-        return change_digits(current_num, old, new)
+        return change_digits(current_num, new, old)
     elif button[0] == '*':
         return multiply(current_num, int(button[1:]))
     elif button[0] == '/':
