@@ -49,3 +49,23 @@ def main(input_name: str, max_presses=3) -> int:
     return sum(unique_numbers)
 
 print(main("input_puzzle5.txt"))
+
+def part2_main(input_name: str, limit=9999) -> int:
+    with open(input_name) as f:
+        microwave_buttons = re.findall(r'\[([^\]]+)\]', f.read())
+
+    unique_numbers = {0}
+    all_combinations = {0}
+    while all_combinations:
+        new_numbers = set()
+        for n in all_combinations:
+            for b in microwave_buttons:
+                candidate = press(n, b)
+                if candidate <= limit and candidate not in unique_numbers:
+                    new_numbers.add(candidate)
+        unique_numbers |= new_numbers
+        all_combinations = new_numbers
+
+    return sum(unique_numbers)
+
+print(part2_main("input_puzzle5.txt"))
